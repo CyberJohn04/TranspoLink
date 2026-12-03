@@ -1,0 +1,10 @@
+Options -Indexes
+<FilesMatch "^\.">
+Require all denied
+</FilesMatch>
+RewriteEngine On
+RewriteRule ^(?:app|bootstrap|config|database|resources|routes|storage|vendor|scripts|tests)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:artisan|composer\.(?:json|lock)|phpunit\.xml)$ - [F,L,NC]
+RewriteRule ^\. - [F,L]
+RewriteRule ^public(?:/|$) - [L]
+RewriteRule (.*) /public/$1 [L]
