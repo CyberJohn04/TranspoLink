@@ -1,0 +1,351 @@
+/* User dashboard theme. Guest View is untouched. */
+.theme-toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #dce8f2;
+    border-radius: 50%;
+    background: #ffffffa6;
+    color: #193258;
+    cursor: pointer;
+    transition: background-color .35s, border-color .35s,
+                color .35s, transform .25s, box-shadow .35s;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid #ff9b32;
+    outline-offset: 3px;
+}
+
+.theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .35s ease, opacity .25s ease;
+}
+
+.theme-toggle .theme-moon {
+    position: absolute;
+    opacity: 0;
+    transform: rotate(-55deg) scale(.65);
+}
+
+html[data-user-theme="dark"] .theme-toggle {
+    color: #ffb052;
+    background: #20243a;
+    border-color: #db874b;
+    box-shadow: 0 0 0 3px #ff9b321c, 0 0 20px #ff9b3233;
+}
+
+html[data-user-theme="dark"] .theme-toggle .theme-sun {
+    opacity: 0;
+    transform: rotate(55deg) scale(.65);
+}
+
+html[data-user-theme="dark"] .theme-toggle .theme-moon {
+    opacity: 1;
+    transform: rotate(0) scale(1);
+}
+
+html[data-user-theme="dark"] body:is(.passenger-ui,.admin-ui,.driver-ui) {
+    --navy: #edf3ff;
+    --blue: #ffa342;
+    --orange: #ff9b32;
+    --muted: #aab8ce;
+    --line: #31415d;
+    color: #edf3ff;
+    color-scheme: dark;
+    background:
+        radial-gradient(ellipse at 75% -10%, #683c4a75, transparent 50%),
+        radial-gradient(ellipse at 0 15%, #1d385b80, transparent 50%),
+        #0b1425;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.topbar,.navigation) {
+    background: #10192be8;
+    border-color: #344158;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.brand,.account,.navigation a,.quiet,h1,h2,h3,strong,.departure,.fare strong,.detail-grid dd) {
+    color: #f3f6ff;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(p,small,.muted,.map-status,.trip-bottom,.detail-grid dt,footer,.search label span,.eyebrow) {
+    color: #b7c5d9;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.bell,.avatar) {
+    background: #1a2942;
+    color: #ffb052;
+    border-color: #42516a;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.navigation a:hover {
+    background: #ffffff12;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.navigation .selected {
+    background: #ff9b321b;
+    color: #ffb052;
+    border-color: #ff9b3240;
+    box-shadow: none;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.navigation .selected:after {
+    background: #ff9b32;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.hero {
+    background:
+        linear-gradient(90deg,
+            #0c1628e8 0%,
+            #192034bb 48%,
+            #3d273266 100%),
+        url('/assets/auth-landscape-v1.png') center 60% / cover;
+    border-color: #5d5363;
+    box-shadow: 0 15px 42px #03081777;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.hero :is(h1,p,small,.eyebrow) {
+    color: #f3f6ff;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.hero-bus {
+    filter: drop-shadow(0 17px 14px #0008);
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.card,.stat,.search,.trip-card,.booking-card,.empty,.record,.location-list>div,.more-menu,.checklist p) {
+    background: #142137e8;
+    color: #edf3ff;
+    border-color: #34435c;
+    box-shadow: 0 12px 30px #050b1b38;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.search label,input,select,textarea,.book-row input) {
+    background: #0d1a2d;
+    color: #edf3ff;
+    border-color: #3d4d65;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(input,textarea)::placeholder {
+    color: #98a9c0;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.button,.search .button) {
+    background: linear-gradient(135deg, #ffb451, #f68825);
+    border-color: #ffc174;
+    color: #10192b;
+    box-shadow: 0 9px 20px #d5652440;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.button.outline {
+    background: #263550;
+    color: #ffbd71;
+    border-color: #955f3d;
+    box-shadow: none;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.section-head>a,a:not(.brand):not(.account):not(.button):not(.bell):not(.navigation a)) {
+    color: #ffb052;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.trip-bottom,td,th) {
+    border-color: #34435c;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.fare small,.trip-route strong:last-child,.booking-card .row.muted>strong,.empty strong,.advisory h3) {
+    color: #ecf3ff;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+h2 .icon {
+    background: #ff9b3225;
+    color: #ffad4e;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.notice,.notice.warning) {
+    background: #3b2d2bd9;
+    color: #f4d7aa;
+    border-color: #79543c;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.notice.success {
+    background: #143b31;
+    color: #b1f0d6;
+    border-color: #38765b;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.notice.danger {
+    background: #4b2834;
+    color: #ffd8de;
+    border-color: #89505f;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+th {
+    background: #1d2c45;
+    color: #ccd8ea;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.live-map {
+    background: #e5f1f5;
+    border-color: #475872;
+    color-scheme: light;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.live-map :is(.leaflet-container,.leaflet-control,.leaflet-control a,.leaflet-popup-content) {
+    color-scheme: light;
+    color: #18263d;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+:is(.badge,.payment-status) {
+    background: #374560;
+    color: #f3e4c9;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.badge.active {
+    background: #184938;
+    color: #9ae6bf;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.badge.scheduled {
+    background: #553e25;
+    color: #ffca7b;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.location-list .stale {
+    color: #ffbf72;
+}
+
+html[data-user-theme="dark"]
+body:is(.passenger-ui,.admin-ui,.driver-ui)
+.more-menu a:hover {
+    background: #ffffff12;
+}
+
+@media (max-width: 760px) {
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .theme-toggle svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    html[data-user-theme="dark"]
+    body:is(.passenger-ui,.admin-ui,.driver-ui)
+    .hero {
+        background:
+            linear-gradient(180deg,
+                #0c1628ed 0%,
+                #192034cf 62%,
+                #3d273280 100%),
+            url('/assets/auth-landscape-v1.png') center / cover;
+    }
+
+    html[data-user-theme="dark"]
+    body:is(.passenger-ui,.admin-ui,.driver-ui)
+    .navigation {
+        background: #10192bf2;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body:is(.passenger-ui,.admin-ui,.driver-ui).theme-ready,
+    body:is(.passenger-ui,.admin-ui,.driver-ui).theme-ready
+    :is(.topbar,.navigation,.hero,.card,.stat,.search,.trip-card,.booking-card,.empty,.record,.location-list>div,.more-menu,.notice,.bell,.avatar,input,select,textarea,.button) {
+        transition:
+            background-color .38s ease,
+            color .38s ease,
+            border-color .38s ease,
+            box-shadow .38s ease,
+            filter .38s ease;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: .42s;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle,
+    .theme-toggle svg {
+        transition: none;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 0s;
+    }
+}

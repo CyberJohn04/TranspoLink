@@ -1,0 +1,130 @@
+/* TranspoLink passenger interface. Uses the installed system font. */
+.admin-ui {
+ --navy:#142c50; --blue:#086cf2; --orange:#f88822; --muted:#61738c; --line:#dce8f2;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+ background:radial-gradient(ellipse at 95% 35%,#ffe7cb70,transparent 42%),radial-gradient(ellipse at 0 5%,#d6edff,transparent 50%),#f2f7fb;
+}
+.admin-ui h1,.admin-ui h2,.admin-ui h3,.admin-ui strong,.admin-ui .brand{font-family:inherit}
+.admin-ui button,.admin-ui input,.admin-ui select,.admin-ui textarea{font-family:inherit}
+.admin-ui .topbar{height:90px;background:#ffffffb8;border-bottom:1px solid #fff;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:0 max(28px,calc((100vw - 1320px)/2))}
+.admin-ui .brand{font-style:italic;font-size:28px;gap:10px;letter-spacing:-1.1px}
+.admin-ui .brand .blue{color:var(--orange)}
+.admin-ui .brand small{font-style:normal;font-weight:600;text-align:left;padding-left:4px}
+.admin-ui .brand em{font-size:13px;font-style:normal}
+.admin-ui .bus-logo{width:77px;height:60px;background:url('/assets/smtc-mark-v1.png') left center/180px 60px no-repeat;flex-shrink:0}
+.admin-ui .avatar{background:linear-gradient(145deg,#edf7ff,#cee5fc);border:1px solid #fff;box-shadow:0 3px 9px #21487512}
+.admin-ui .quiet{font-weight:600;min-height:44px}
+.admin-ui .bell{display:grid;place-items:center;width:44px;height:44px;border:1px solid #e5edf4;border-radius:50%;background:#ffffff80}
+.admin-ui .shell{max-width:1320px;padding:0 30px}
+.admin-ui .navigation{gap:10px;padding:14px 0;border-bottom:1px solid #dce7ef}
+.admin-ui .navigation a{min-height:48px;padding:12px 23px;font-weight:600;font-size:14px;border-radius:13px;transition:background .18s,color .18s,box-shadow .18s}
+.admin-ui .navigation a:hover{background:#ffffff98}
+.admin-ui .navigation .selected{background:#ffffffa6;color:var(--blue);box-shadow:0 3px 12px #183b6410;border:1px solid #fff}
+.admin-ui .navigation .selected:after{height:3px;left:22px;right:22px;bottom:-15px}
+.admin-ui .hero{min-height:235px;margin:24px 0;padding:30px;border-radius:24px;border:1px solid #ffffffd9;background:linear-gradient(90deg,#ffffffd6 0%,#ffffffa8 43%,#ffffff10 100%),url('/assets/auth-landscape-v1.png') center 60%/cover;box-shadow:0 12px 32px #2d61800d}
+.admin-ui .hero>div:first-child{max-width:64%;align-self:flex-start}
+.admin-ui .hero h1{font-size:36px;line-height:1.16;font-weight:800;letter-spacing:-1.4px;margin:13px 0 10px;overflow-wrap:anywhere}
+.admin-ui .hero p{font-size:15px;margin-bottom:16px;color:#536b87}
+.admin-ui .hero small{font-size:12px;color:#637990}
+.admin-ui .eyebrow{font-size:10px;letter-spacing:1.5px;color:#647d99}
+.admin-ui .hero-art{width:44%;background:none;opacity:1;justify-content:center;align-items:flex-end;padding:0 8px 8px}
+.admin-ui .hero-bus{width:100%;height:100%;margin:0;opacity:1;transform:none;background:url('/assets/smtc-bus-v1.png') center bottom/contain no-repeat;mix-blend-mode:normal;filter:drop-shadow(0 15px 10px #18385d20)}
+.admin-ui .hero-art>span{display:none}
+.admin-ui .card{background:linear-gradient(140deg,#ffffffd9,#ffffffad);border:1px solid #fff;border-radius:22px;padding:24px;box-shadow:0 9px 28px #254d7310,inset 0 1px 0 #fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.admin-ui .grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.admin-ui h2{font-size:20px;font-weight:750;letter-spacing:-.6px;gap:10px}
+.admin-ui h2 .icon{padding:5px;width:34px;height:34px;border-radius:10px;background:#e8f2ff;color:var(--blue)}
+.admin-ui .section-head{gap:10px;margin-bottom:19px}
+.admin-ui .section-head>a{font-size:12px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.admin-ui .search{padding:17px;gap:14px;margin-bottom:24px}
+.admin-ui .search label{background:#ffffff78;border:1px solid #dfe9f2;border-radius:13px;padding:13px}
+.admin-ui .search label span{font-weight:600;color:#75849a;font-size:11px}
+.admin-ui .search input,.admin-ui .search select{font-size:14px;color:#183353;padding-top:6px;min-height:30px}
+.admin-ui .button{border-radius:13px;min-height:46px;background:linear-gradient(140deg,#2884ff,#0864e8);border-color:#4b93f5;box-shadow:0 7px 16px #1672ef26,inset 0 1px 0 #ffffff40;transition:filter .18s,transform .18s;font-weight:700}
+.admin-ui .button:active{transform:translateY(1px)}
+.admin-ui .button.outline{background:#ffffffa6;box-shadow:none;color:var(--blue)}
+.admin-ui .button.orange{background:linear-gradient(140deg,#ffa84c,#f7831b);border-color:#f99b39}
+.admin-ui .empty{background:#f4f9fd80;border:1px dashed #d4e4ef;padding:40px 18px;border-radius:17px;min-height:175px}
+.admin-ui .trip-card,.admin-ui .booking-card{background:#ffffff78;border:1px solid #dfebf4;border-radius:16px;padding:18px}
+.admin-ui .booking-card{transition:border-color .18s,box-shadow .18s}
+.admin-ui .booking-card:hover{box-shadow:0 6px 18px #176deb12;border-color:#86baf7}
+.admin-ui .booking-card p{font-size:14px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.admin-ui .booking-card .row.muted{font-size:12px;flex-wrap:wrap}
+.admin-ui .booking-card .row.muted>strong{font-size:22px;color:var(--navy)}
+.admin-ui .badge{font-size:11px;font-weight:650;padding:6px 11px}
+.admin-ui .payment-status{display:inline-block;margin-top:14px;padding:6px 11px;border-radius:20px;font-weight:600;background:#edf3fa;color:#45617f}
+.admin-ui .payment-paid{background:#e0f5e9;color:#18774b}
+.admin-ui .payment-unpaid,.admin-ui .payment-submitted{background:#fff1d8;color:#976018}
+.admin-ui .payment-rejected{background:#fbe9ec;color:#a63345}
+.admin-ui .live-map{height:250px;border-radius:16px;border:1px solid #dce9f0}
+.admin-ui .map-status{line-height:1.6;padding:12px 0;font-weight:500}
+.admin-ui .location-list>div{background:#ffffff80;border-radius:13px;overflow-wrap:anywhere}
+.admin-ui .location-list .stale{color:#9a651e}
+.admin-ui .notice.warning{border-radius:16px;background:linear-gradient(120deg,#fff6e5d9,#ffecd2b8);border:1px solid #f4ddb6}
+.admin-ui .advisory h3{font-weight:750;font-size:16px}
+.admin-ui footer{font-size:11px;color:#72859c}
+.admin-ui :focus-visible{outline:3px solid #4f9afa;outline-offset:4px}
+@media(max-width:1100px){.admin-ui .navigation a{padding:12px 15px}.admin-ui .hero h1{font-size:31px}.admin-ui .hero{padding:26px}.admin-ui .section-head{flex-wrap:wrap}.admin-ui .section-head>a{min-height:26px}}
+@media(max-width:760px){
+ .admin-ui .topbar{height:76px;padding:0 16px}.admin-ui .brand{font-size:23px;gap:5px}.admin-ui .bus-logo{width:58px;height:45px;background-size:135px 45px}.admin-ui .brand small{font-size:10px}.admin-ui .brand em{font-size:11px}.admin-ui .header-right{gap:7px}.admin-ui .bell{display:grid;width:34px;height:34px}.admin-ui .bell .icon{width:18px;height:18px}
+ .admin-ui .shell{padding:0 16px}.admin-ui main{padding-bottom:95px}.admin-ui .hero{min-height:315px;padding:23px 21px 160px;margin:18px 0;border-radius:22px;background:linear-gradient(180deg,#ffffffe8,#ffffff8a 65%,#ffffff15),url('/assets/auth-landscape-v1.png') center/cover}.admin-ui .hero>div:first-child{max-width:100%;width:100%}.admin-ui .hero h1{font-size:27px;letter-spacing:-1px;margin:11px 0 8px}.admin-ui .hero p{font-size:13px;margin-bottom:9px;max-width:100%}.admin-ui .hero small{font-size:11px}.admin-ui .hero-art{width:100%;height:147px;top:auto;bottom:0;right:0;padding:0 8px;opacity:1}.admin-ui .hero-bus{width:240px;height:153px;opacity:1;margin:0;background-size:contain}
+ .admin-ui .card{padding:18px;border-radius:20px}.admin-ui .grid.two{grid-template-columns:minmax(0,1fr);gap:17px}.admin-ui h2{font-size:17px}.admin-ui h2 .icon{width:30px;height:30px;padding:5px}.admin-ui .section-head{flex-wrap:nowrap;gap:7px;margin-bottom:16px}.admin-ui .section-head>a{font-size:10px;min-height:38px}.admin-ui .search{padding:14px;gap:10px;margin-bottom:18px}.admin-ui .search label{padding:11px}.admin-ui .search input,.admin-ui .search select{font-size:13px}.admin-ui .search .button{min-height:48px}.admin-ui .empty{padding:29px 16px;min-height:155px}.admin-ui .live-map{height:225px}.admin-ui .booking-card{padding:15px}.admin-ui .booking-card .row>strong{font-size:12px;overflow-wrap:anywhere;min-width:0}.admin-ui .booking-card .row.muted>strong{font-size:21px}.admin-ui .badge{font-size:10px}.admin-ui footer{margin-bottom:0;line-height:1.8}
+ .admin-ui .navigation{position:fixed;bottom:0;left:0;right:0;top:auto;justify-content:space-around;padding:8px 5px max(10px,env(safe-area-inset-bottom));background:#fafdfff0;border:1px solid #fff;border-radius:22px 22px 0 0;box-shadow:0 -7px 26px #234b6b14;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);gap:0;overflow:visible}.admin-ui .navigation a{padding:7px 3px;min-width:0;width:20%;min-height:53px;font-size:9px;gap:5px;border-radius:12px}.admin-ui .navigation a span{max-width:100%;white-space:nowrap}.admin-ui .navigation .selected{background:#e6f1ff;border:1px solid #dcecff;box-shadow:none}.admin-ui .navigation .selected:after{display:none}
+}
+@media(max-width:360px){.admin-ui .shell{padding:0 11px}.admin-ui .card{padding:15px}.admin-ui h2{font-size:15px}.admin-ui .hero{padding:20px 17px;min-height:325px;padding-bottom:160px}.admin-ui .hero h1{font-size:25px}.admin-ui .brand{font-size:21px}.admin-ui .header-right .bell{display:none}}
+@media(prefers-reduced-motion:reduce){.admin-ui *{transition:none!important;scroll-behavior:auto!important}}
+@supports not (backdrop-filter:blur(1px)){.admin-ui .card,.admin-ui .topbar,.admin-ui .navigation{background:#fafdff}}
+/* Dispatcher sidebar and operations cards */
+.admin-ui .with-sidebar{max-width:1500px;grid-template-columns:195px minmax(0,1fr);gap:24px;padding:0 30px}
+.admin-ui .with-sidebar .navigation{position:sticky;top:20px;padding:20px 0;border:0;gap:7px}
+.admin-ui .with-sidebar .navigation a{padding:14px 15px;font-size:13px;gap:12px}
+.admin-ui .navigation .selected:after{display:none}
+.admin-ui .hero{min-height:220px;margin:22px 0 18px;padding:26px}
+.admin-ui .hero h1{font-size:34px}
+.admin-ui .hero>div:first-child{max-width:62%}
+.admin-ui .hero p{max-width:420px}
+.admin-ui .hero-art{width:40%}
+.admin-ui .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.admin-ui .stat{padding:17px 13px;border-radius:17px;border:1px solid #fff;background:linear-gradient(145deg,#ffffffdb,#ffffffa6);box-shadow:0 6px 20px #234b6810;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);gap:10px;font-size:11px;line-height:1.4}
+.admin-ui .stat strong{font-family:inherit;font-size:28px;font-weight:800;color:var(--navy)}
+.admin-ui .stat>.icon{width:39px;height:39px;padding:9px}
+.admin-ui .actions{gap:12px;margin:18px 0}
+.admin-ui .grid.two{gap:18px}
+.admin-ui .grid .card{padding:20px}
+.admin-ui .trip-card{padding:15px}
+.admin-ui .trip-top{gap:12px}
+.admin-ui .departure{font-size:23px}
+.admin-ui .trip-route{font-size:12px;max-width:60%;gap:8px}
+.admin-ui .trip-route .route-connector{width:30px;min-width:25px}
+.admin-ui .trip-bottom{font-size:11px;gap:8px}
+.admin-ui .trip-card details summary{color:var(--blue);font-weight:600;min-height:44px}
+.admin-ui .notice{border:1px solid #dfebf5;background:#edf5fdc9}
+.admin-ui .notice.warning{border-color:#f4ddb6}
+.admin-ui .more-menu{background:#fafdfff2;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid #fff;border-radius:20px;box-shadow:0 10px 35px #24436324}
+.admin-ui .more-menu a{display:flex;align-items:center;gap:12px;min-height:46px;font-weight:600}
+.admin-ui .more-menu .icon{width:21px;height:21px;color:var(--blue)}
+.admin-ui .record,.admin-ui .detail-grid dd{overflow-wrap:anywhere}
+@media(max-width:1100px){.admin-ui .with-sidebar{grid-template-columns:165px minmax(0,1fr);gap:18px;padding:0 20px}.admin-ui .hero h1{font-size:29px}.admin-ui .hero p{font-size:13px}.admin-ui .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-ui .grid.two{grid-template-columns:minmax(0,1fr)}.admin-ui .trip-top{flex-wrap:wrap}.admin-ui .with-sidebar .navigation a{padding:12px 10px;font-size:12px}}
+@media(max-width:760px){
+ .admin-ui .with-sidebar{display:block;padding:0 15px}.admin-ui .hero{padding:22px 20px 155px;min-height:310px;margin:18px 0}.admin-ui .hero>div:first-child{max-width:100%}.admin-ui .hero h1{font-size:27px}.admin-ui .hero p{max-width:100%;font-size:13px}.admin-ui .hero-art{width:100%;height:145px}.admin-ui .hero-bus{width:235px;height:150px}.admin-ui .stats{gap:10px}.admin-ui .stat{padding:14px 12px;gap:9px;font-size:10px;min-height:88px}.admin-ui .stat strong{font-size:25px}.admin-ui .stat>.icon{width:34px;height:34px;padding:8px}.admin-ui .actions .button{flex:1;padding:12px 8px;font-size:12px}.admin-ui .grid .card{padding:17px}.admin-ui .trip-top{display:grid}.admin-ui .trip-route{max-width:100%;font-size:11px}.admin-ui .departure{font-size:21px}.admin-ui .fare strong{font-size:18px}.admin-ui .trip-bottom{font-size:10px}.admin-ui .booking-card .row.muted>strong{font-size:18px}
+ .admin-ui .with-sidebar .navigation{position:fixed;top:auto;bottom:0;left:0;right:0;display:flex;flex-direction:row;align-items:center;padding:8px 4px max(10px,env(safe-area-inset-bottom));gap:0;border-top:1px solid #fff}
+ .admin-ui .with-sidebar .navigation a,.admin-ui .mobile-more{display:flex;flex-direction:column;justify-content:center;align-items:center;width:20%;min-width:0;min-height:53px;padding:7px 3px;font-size:9px;gap:5px;border-radius:12px}
+ .admin-ui .with-sidebar .navigation a:nth-child(4),.admin-ui .with-sidebar .navigation a:nth-child(n+6){display:none}
+ .admin-ui .mobile-more{color:var(--navy)}.admin-ui .mobile-more[aria-expanded=true]{background:#e6f1ff;color:var(--blue)}.admin-ui .more-menu{bottom:calc(88px + env(safe-area-inset-bottom));right:14px;max-height:60vh;overflow-y:auto;width:240px}
+}
+@media(max-width:360px){.admin-ui .with-sidebar{padding:0 11px}.admin-ui .hero h1{font-size:25px}.admin-ui .stat{padding:12px 9px;gap:7px}.admin-ui .stat>.icon{width:30px;height:30px}.admin-ui .grid .card{padding:15px}}
+
+.admin-ui .nav-short{display:none}@media(max-width:760px){.admin-ui .navigation .nav-long{display:none}.admin-ui .navigation .nav-short{display:block}}
+/* Hide leftover lettering beside the bus logo */
+.passenger-ui .bus-logo,
+.admin-ui .bus-logo {
+    width: 70px;
+}
+
+@media (max-width: 760px) {
+    .passenger-ui .bus-logo,
+    .admin-ui .bus-logo {
+        width: 52px;
+    }
+}

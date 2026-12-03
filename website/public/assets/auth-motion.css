@@ -1,0 +1,370 @@
+/*
+ * TranspoLink shared Login / Register motion.
+ * Load AFTER auth-glass-v1.css.
+ * Existing colors, fonts, dimensions and layout remain inherited.
+ */
+
+html.auth-motion {
+    --reveal-dist: 48px;
+    --reveal-up: -40px;
+    --reveal-dur: 800ms;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --stagger: 75ms;
+    --parallax-strength: 12;
+
+    --auth-blur: 6px;
+    --auth-fast: 200ms;
+    --auth-exit: 180ms;
+    --auth-page-dur: 250ms;
+    --auth-float-dur: 5s;
+}
+
+/* =========================
+   Progressive enhancement
+   ========================= */
+
+/*
+ * CSS alone never hides content.
+ * The JS adds both root classes only after setup.
+ */
+html.js.auth-motion .am-target {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+
+    transition-property: opacity, translate, scale, clip-path;
+    transition-duration: var(--reveal-dur);
+    transition-timing-function: var(--ease-out);
+    transition-delay: var(--am-delay, 0ms);
+}
+
+html.js.auth-motion .am-target:not(.am-visible) {
+    opacity: 0;
+    translate: var(--am-x, 0px) var(--am-y, var(--reveal-dist));
+    scale: var(--am-start-scale, .98);
+
+    transition-duration: var(--auth-exit);
+    transition-delay: 0ms;
+}
+
+/* Blur only non-interactive text, never inputs or the glass panel. */
+html.js.auth-motion .am-soft {
+    filter: blur(0);
+
+    transition-property:
+        opacity, translate, scale, clip-path, filter;
+}
+
+html.js.auth-motion .am-soft:not(.am-visible) {
+    filter: blur(var(--auth-blur));
+}
+
+html.js.auth-motion .am-mask {
+    clip-path: inset(-12px);
+}
+
+html.js.auth-motion .am-mask:not(.am-visible) {
+    clip-path: inset(0 0 100% 0);
+}
+
+/* Temporary compositor hints; removed by JS. */
+html.js.auth-motion .am-entering {
+    will-change: opacity, translate, scale;
+}
+
+html.js.auth-motion .am-soft.am-entering {
+    will-change: opacity, translate, scale, filter;
+}
+
+/* Used during initialization, focus protection and history restore. */
+html.js.auth-motion .am-instant {
+    transition: none !important;
+}
+
+/*
+ * A focused form must remain stationary and visible.
+ * Includes the card itself and its children.
+ */
+html.js.auth-motion .glass-card:focus-within,
+html.js.auth-motion .glass-card:focus-within .am-target,
+html.js.auth-motion .glass-card.am-submitting,
+html.js.auth-motion .glass-card.am-submitting .am-target {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    scale: 1 !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+}
+
+/* =========================
+   Form micro-interactions
+   ========================= */
+
+/* Existing focus borders and focus rings stay in auth-glass-v1.css. */
+html.auth-motion .input-shell > svg {
+    transition: translate var(--auth-fast) var(--ease-out);
+}
+
+html.auth-motion .input-shell:focus-within > svg {
+    translate: 2px 0;
+}
+
+/* Placeholder opacity is reliable without replacing real inputs. */
+html.auth-motion input::placeholder {
+    transition: opacity var(--auth-fast) ease;
+}
+
+html.auth-motion input:focus::placeholder {
+    opacity: .55;
+}
+
+/*
+ * Keep browser autofill visible.
+ * No long background-color transitions or autofill-covering overlays.
+ */
+html.auth-motion input:autofill {
+    caret-color: currentColor;
+}
+
+html.auth-motion input:-webkit-autofill {
+    caret-color: currentColor;
+}
+
+html.auth-motion .submit-button {
+    transition: transform var(--auth-fast) var(--ease-out);
+}
+
+html.auth-motion .submit-button:active {
+    transform: scale(.97);
+}
+
+html.auth-motion .submit-button > span:last-child {
+    transition: transform var(--auth-fast) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html.auth-motion .submit-button:hover {
+        transform: translateY(-1px);
+    }
+
+    html.auth-motion .submit-button:hover > span:last-child {
+        transform: translateX(4px);
+    }
+
+    html.auth-motion .submit-button:active {
+        transform: scale(.97);
+    }
+}
+
+/* Uses the existing arrow; button wording never changes. */
+html.auth-motion .am-submitting .submit-button > span:last-child {
+    animation: am-loading 800ms ease-in-out infinite;
+}
+
+@keyframes am-loading {
+    0%, 100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    50% {
+        opacity: .35;
+        transform: translateX(4px);
+    }
+}
+
+/* =========================
+   Independent decorative motion
+   ========================= */
+
+/* Individual reveal translate composes with this transform loop. */
+html.auth-motion .route-pill {
+    animation: am-float var(--auth-float-dur) ease-in-out infinite;
+    animation-play-state: paused;
+}
+
+html.auth-motion .route-pill.am-loop-running {
+    animation-play-state: running;
+}
+
+@keyframes am-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Retains the existing bus drop-shadow filter. */
+html.auth-motion .journey-bus {
+    transform: translateY(var(--am-drift, 0px));
+}
+
+/* =========================
+   Cross-document transitions
+   ========================= */
+
+@view-transition {
+    navigation: auto;
+}
+
+/*
+ * Names are unique on these auth pages.
+ * The whole journey is shared because its contents are identical.
+ */
+html.auth-motion .auth-scene {
+    view-transition-name: tl-auth-scene;
+}
+
+html.auth-motion .auth-brand {
+    view-transition-name: tl-auth-brand;
+}
+
+html.auth-motion .journey {
+    view-transition-name: tl-auth-journey;
+}
+
+html.auth-motion .glass-card {
+    view-transition-name: tl-auth-card;
+}
+
+/*
+ * Disable default snapshot size/position interpolation.
+ * Only opacity/filter/transform are animated.
+ */
+html.auth-motion::view-transition-group(*) {
+    animation: none;
+}
+
+html.auth-motion::view-transition-old(root) {
+    animation: am-page-out var(--auth-page-dur) ease both;
+}
+
+html.auth-motion::view-transition-new(root) {
+    animation: am-page-in var(--auth-page-dur) ease both;
+}
+
+/* The incoming shared scene replaces the old scene without movement. */
+html.auth-motion::view-transition-old(tl-auth-scene),
+html.auth-motion::view-transition-old(tl-auth-brand),
+html.auth-motion::view-transition-old(tl-auth-journey) {
+    animation: none;
+    opacity: 0;
+}
+
+html.auth-motion::view-transition-new(tl-auth-scene),
+html.auth-motion::view-transition-new(tl-auth-brand),
+html.auth-motion::view-transition-new(tl-auth-journey) {
+    animation: none;
+}
+
+/* Generic card transition if this wasn't a Login/Register swap. */
+html.auth-motion::view-transition-old(tl-auth-card) {
+    animation: am-page-out var(--auth-page-dur) ease both;
+}
+
+html.auth-motion::view-transition-new(tl-auth-card) {
+    animation: am-page-in var(--auth-page-dur) ease both;
+}
+
+/* Login -> Register: old goes left; new arrives from right. */
+html.auth-motion[data-auth-swap="register"]::view-transition-old(tl-auth-card) {
+    animation: am-card-left-out var(--auth-page-dur) ease both;
+}
+
+html.auth-motion[data-auth-swap="register"]::view-transition-new(tl-auth-card) {
+    animation: am-card-right-in var(--auth-page-dur) var(--ease-out) both;
+}
+
+/* Register -> Login: reversed. */
+html.auth-motion[data-auth-swap="login"]::view-transition-old(tl-auth-card) {
+    animation: am-card-right-out var(--auth-page-dur) ease both;
+}
+
+html.auth-motion[data-auth-swap="login"]::view-transition-new(tl-auth-card) {
+    animation: am-card-left-in var(--auth-page-dur) var(--ease-out) both;
+}
+
+@keyframes am-page-out {
+    to { opacity: 0; }
+}
+
+@keyframes am-page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes am-card-left-out {
+    to { opacity: 0; transform: translateX(-24px); }
+}
+
+@keyframes am-card-right-out {
+    to { opacity: 0; transform: translateX(24px); }
+}
+
+@keyframes am-card-right-in {
+    from { opacity: 0; transform: translateX(24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes am-card-left-in {
+    from { opacity: 0; transform: translateX(-24px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* =========================
+   Mobile and reduced motion
+   ========================= */
+
+@media (max-width: 760px) {
+    html.auth-motion {
+        --reveal-dist: 24px;
+        --reveal-up: -20px;
+        --parallax-strength: 0;
+        --auth-blur: 0px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js.auth-motion .am-target,
+    html.js.auth-motion .am-target:not(.am-visible) {
+        opacity: 1 !important;
+        translate: 0 0 !important;
+        scale: 1 !important;
+        filter: none !important;
+        clip-path: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    html.auth-motion .route-pill,
+    html.auth-motion .submit-button > span:last-child {
+        animation: none !important;
+    }
+
+    html.auth-motion .journey-bus,
+    html.auth-motion .submit-button,
+    html.auth-motion .submit-button > span:last-child {
+        transform: none !important;
+    }
+
+    html.auth-motion .input-shell > svg {
+        translate: 0 0 !important;
+    }
+
+    html.auth-motion::view-transition-old(*),
+    html.auth-motion::view-transition-new(*) {
+        animation: none !important;
+    }
+
+    html.auth-motion::view-transition-old(root) {
+        animation: am-page-out 150ms ease both !important;
+    }
+
+    html.auth-motion::view-transition-new(root) {
+        animation: am-page-in 150ms ease both !important;
+    }
+}

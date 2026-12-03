@@ -1,0 +1,1333 @@
+/* TranspoLink Driver UI v1 — driver account only */
+
+.driver-ui {
+    --blue: #006aff;
+    --orange: #ff8a00;
+    --navy: #081b55;
+    --muted: #597196;
+    --line: #dce9f6;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Display",
+        "SF Pro Text",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(ellipse at 8% 0, #d7f0ff80, transparent 55%),
+        radial-gradient(ellipse at 100% 10%, #e3edff88, transparent 45%),
+        #eef8ff;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.driver-ui h1,
+.driver-ui h2,
+.driver-ui h3,
+.driver-ui strong,
+.driver-ui .brand,
+.driver-ui button,
+.driver-ui input {
+    font-family: inherit;
+}
+
+/* Header and branding */
+
+.driver-ui .topbar {
+    height: 94px;
+    padding: 0 28px;
+    background: #ffffffd9;
+    border-bottom: 1px solid #fff;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    z-index: 1002;
+}
+
+.driver-ui .brand {
+    font-style: italic;
+    font-size: 28px;
+    gap: 9px;
+    letter-spacing: -1px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.driver-ui .brand .blue {
+    color: var(--orange);
+}
+
+.driver-ui .brand small {
+    font-style: normal;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    padding-left: 3px;
+}
+
+.driver-ui .brand em {
+    font-style: normal;
+    font-size: 14px;
+}
+
+.driver-ui .bus-logo {
+    width: 66px;
+    height: 58px;
+    background:
+        url('/assets/smtc-mark-v1.png')
+        left center / 174px 58px no-repeat;
+    flex-shrink: 0;
+}
+
+.driver-ui .header-right {
+    gap: 12px;
+}
+
+.driver-ui .account {
+    max-width: 180px;
+}
+
+.driver-ui .account > span:last-child {
+    max-width: 110px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+.driver-ui .account small {
+    font-size: 10px;
+}
+
+.driver-ui .avatar {
+    background: linear-gradient(135deg, #eff9ff, #d7ebff);
+    border: 1px solid white;
+    font-weight: 700;
+}
+
+.driver-ui .bell {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff9;
+}
+
+/* Horizontal desktop navigation */
+
+.driver-ui .shell.with-sidebar {
+    display: block;
+    max-width: 1500px;
+    padding: 0 28px;
+}
+
+.driver-ui .with-sidebar .navigation {
+    position: absolute;
+    top: 0;
+    left: 265px;
+    right: 300px;
+    height: 94px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    z-index: 1003;
+}
+
+.driver-ui .navigation a {
+    font-weight: 650;
+    font-size: 12px;
+    position: relative;
+    min-height: 50px;
+    padding: 12px 10px;
+    white-space: nowrap;
+    gap: 9px;
+    border-radius: 10px;
+}
+
+.driver-ui .navigation .selected {
+    background: transparent;
+    color: var(--blue);
+}
+
+.driver-ui .navigation .selected::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--blue);
+    left: 10px;
+    right: 10px;
+}
+
+.driver-ui .navigation a:hover {
+    background: #edf6ff;
+}
+
+.driver-ui main {
+    padding-bottom: 20px;
+}
+
+/* Scenic bus hero */
+
+.driver-ui .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 235px;
+    margin: 22px 0 16px;
+    padding: 30px 26px;
+    border: 1px solid #fff;
+    border-radius: 23px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fffffff0,
+            #ffffffa3 42%,
+            #ffffff10
+        ),
+        url('/assets/auth-landscape-v1.png')
+        center 61% / cover;
+
+    box-shadow: 0 8px 25px #2556860b;
+}
+
+.driver-ui .hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    right: -4%;
+    bottom: 13%;
+    width: 48%;
+    height: 13%;
+    transform: rotate(-17deg);
+    background: linear-gradient(180deg, #ffb34a, #ff9003);
+    opacity: .8;
+}
+
+.driver-ui .hero > div:first-child {
+    position: relative;
+    z-index: 1;
+    width: 54%;
+    max-width: 54%;
+    align-self: center;
+}
+
+.driver-ui .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    font-weight: 750;
+    color: #5d7b9f;
+}
+
+.driver-ui .hero h1 {
+    font-size: clamp(32px, 3.3vw, 47px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -1.8px;
+    margin: 12px 0 10px;
+}
+
+.driver-ui .hero p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: #355482;
+    margin: 0 0 9px;
+}
+
+.driver-ui .hero small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.driver-ui .hero-art {
+    position: absolute;
+    inset: 0 2% 0 auto;
+    width: 46%;
+    height: 100%;
+    padding: 0;
+    background: none;
+    opacity: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.driver-ui .hero-bus {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    transform: none;
+    opacity: 1;
+    background:
+        url('/assets/smtc-bus-v1.png')
+        center bottom / contain no-repeat;
+    filter: drop-shadow(0 9px 6px #18395f19);
+}
+
+.driver-ui .hero-art > span {
+    position: absolute;
+    right: 0;
+    top: 15px;
+    font-size: 10px;
+    text-align: right;
+    line-height: 1.5;
+    color: #143364;
+}
+
+/* Summary cards */
+
+.driver-ui .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0 0 16px;
+}
+
+.driver-ui .stat {
+    min-width: 0;
+    min-height: 89px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #fff;
+    border-radius: 17px;
+    background: linear-gradient(140deg, #fffffff0, #ffffffbb);
+    box-shadow: 0 5px 20px #315e8508;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.driver-ui .stat > div {
+    min-width: 0;
+}
+
+.driver-ui .stat > .icon {
+    width: 43px;
+    height: 43px;
+    padding: 11px;
+    color: var(--blue);
+    background: #e4f3ff;
+    border-radius: 50%;
+}
+
+.driver-ui .stat strong {
+    display: block;
+    color: var(--navy);
+    font-size: 27px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-top: 4px;
+    letter-spacing: -.7px;
+    overflow-wrap: anywhere;
+}
+
+.driver-ui .stat.green > .icon {
+    color: #079649;
+    background: #e0f8ed;
+}
+
+.driver-ui .stat.green strong {
+    color: #07833c;
+    font-size: 23px;
+}
+
+/* Dashboard panels */
+
+.driver-ui .driver-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.driver-ui .card {
+    min-width: 0;
+    border: 1px solid #fff;
+    border-radius: 21px;
+    padding: 20px;
+    margin: 0;
+    background: linear-gradient(140deg, #ffffffed, #ffffffc4);
+    box-shadow:
+        0 8px 26px #315d8610,
+        inset 0 1px 0 #fff;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.driver-ui .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.driver-ui .section-head h2 {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.3;
+    font-weight: 750;
+    letter-spacing: -.65px;
+    gap: 9px;
+}
+
+.driver-ui h2 .icon {
+    width: 25px;
+    height: 25px;
+    color: var(--blue);
+}
+
+.driver-ui .section-head > a {
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Assigned trip */
+
+.driver-ui .trip-card {
+    padding: 17px;
+    border: 1px solid var(--line);
+    background: #ffffff8c;
+    border-radius: 15px;
+}
+
+.driver-ui .trip-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: center;
+}
+
+.driver-ui .departure {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+}
+
+.driver-ui .trip-top small {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.driver-ui .trip-route {
+    max-width: none;
+    display: flex;
+    flex-direction: row;
+    gap: 9px;
+    align-items: center;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.45;
+    min-width: 0;
+}
+
+.driver-ui .trip-route strong {
+    overflow-wrap: anywhere;
+    font-weight: 650;
+    flex: 1;
+}
+
+.driver-ui .trip-route strong:last-child {
+    text-align: right;
+    color: var(--navy);
+}
+
+.driver-ui .route-connector {
+    width: 42px;
+    min-width: 28px;
+    flex-shrink: 0;
+}
+
+.driver-ui .fare strong {
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.driver-ui .trip-bottom {
+    margin-top: 16px;
+    padding-top: 13px;
+    font-size: 11px;
+    gap: 8px;
+}
+
+.driver-ui .badge {
+    font-size: 10px;
+    padding: 6px 11px;
+}
+
+.driver-ui .driver-capacity {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 7px 0 12px;
+}
+
+/* Buttons */
+
+.driver-ui .button {
+    border-radius: 11px;
+    min-height: 44px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1780ff, #0063f0);
+    box-shadow: 0 5px 12px #0074ff15;
+    transition: transform .15s, filter .15s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+.driver-ui .button.orange {
+    background: linear-gradient(135deg, #ff9700, #ff8500);
+    border-color: #ff9200;
+    color: #fff;
+}
+
+.driver-ui .button.outline {
+    background: #ffffffb3;
+    color: var(--blue);
+    border: 1px solid #76b0ff;
+    box-shadow: none;
+}
+
+.driver-ui .button:hover {
+    filter: brightness(1.025);
+}
+
+.driver-ui .button:active {
+    transform: translateY(1px);
+}
+
+.driver-ui .button.full {
+    display: flex;
+    width: 100%;
+}
+
+.driver-ui .driver-action-icon {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.driver-ui .is-stop {
+    height: 11px;
+    width: 11px;
+    background: currentColor;
+    border-radius: 2px;
+}
+
+.driver-ui .is-play {
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 9px solid currentColor;
+}
+
+/* Map and GPS status */
+
+.driver-ui .live-map {
+    height: 205px;
+    border-radius: 13px;
+    border: 1px solid #deebf3;
+    z-index: 0;
+}
+
+.driver-ui .map-status {
+    font-size: 10px;
+    padding: 8px 0;
+    line-height: 1.5;
+}
+
+.driver-ui .location-list {
+    gap: 5px;
+    font-size: 10px;
+}
+
+.driver-ui .location-list > div {
+    padding: 8px 10px;
+    background: #fff9;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.driver-ui .driver-gps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border: 1px solid #d4e5f6;
+    background: #edf6ff;
+    border-radius: 12px;
+}
+
+.driver-ui .driver-gps p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #365a80;
+    flex: 1;
+    min-width: 140px;
+}
+
+.driver-ui .driver-gps[data-gps-state="active"] {
+    background: #e6f9ee;
+    border-color: #cef0dc;
+}
+
+.driver-ui .driver-gps[data-gps-state="active"] p {
+    color: #08763c;
+}
+
+.driver-ui .driver-gps[data-gps-state="error"] {
+    background: #fff5e4;
+    border-color: #ffe0ab;
+}
+
+.driver-ui .driver-gps-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.driver-ui .driver-gps .button {
+    font-size: 11px;
+    min-height: 36px;
+    padding: 8px 12px;
+}
+
+.driver-ui [hidden] {
+    display: none !important;
+}
+
+.driver-ui .driver-location-help {
+    display: block;
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.driver-ui .driver-gps-idle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    background: #edf5fd;
+    border-radius: 12px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Advisories and checklist */
+
+.driver-ui .notice.warning {
+    background: linear-gradient(120deg, #fff8e9, #fff0d9);
+    border: 1px solid #ffe0b4;
+    border-radius: 14px;
+    padding: 17px;
+}
+
+.driver-ui .advisory h3 {
+    font-weight: 750;
+    font-size: 16px;
+}
+
+.driver-ui .advisory p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 7px 0;
+}
+
+.driver-ui .advisory small {
+    font-size: 10px;
+}
+
+.driver-ui .driver-advisories .advisory:last-child {
+    margin-bottom: 0;
+}
+
+.driver-ui .empty {
+    padding: 24px 16px;
+    background: #f5faff88;
+}
+
+.driver-ui .empty .button {
+    margin-top: 15px;
+}
+
+.driver-ui .driver-check-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 14px;
+}
+
+.driver-ui .driver-check-items label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.driver-ui .driver-check-items input {
+    appearance: auto;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: #009456;
+    flex-shrink: 0;
+}
+
+.driver-ui .driver-check-help {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 16px;
+}
+
+.driver-ui footer {
+    font-size: 10px;
+    margin-top: 22px;
+    line-height: 1.6;
+}
+
+.driver-ui :focus-visible {
+    outline: 3px solid #1584ff;
+    outline-offset: 4px;
+}
+
+/* Large desktop */
+
+@media (min-width: 1600px) {
+    .driver-ui .with-sidebar .navigation {
+        left: 310px;
+        right: 340px;
+    }
+
+    .driver-ui .topbar {
+        padding-left: max(28px, calc((100vw - 1450px) / 2));
+        padding-right: max(28px, calc((100vw - 1450px) / 2));
+    }
+}
+
+/* Laptop and tablet */
+
+@media (min-width: 761px) and (max-width: 1240px) {
+    .driver-ui .topbar {
+        height: 84px;
+    }
+
+    .driver-ui .header-right .account > span:last-child,
+    .driver-ui .header-right > form {
+        display: none;
+    }
+
+    .driver-ui .with-sidebar .navigation {
+        left: 245px;
+        right: 122px;
+        height: 84px;
+        gap: 4px;
+    }
+
+    .driver-ui .navigation a {
+        font-size: 11px;
+        gap: 6px;
+        padding: 12px 7px;
+    }
+
+    .driver-ui .navigation a .icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .driver-ui .brand {
+        font-size: 25px;
+    }
+
+    .driver-ui .bus-logo {
+        width: 56px;
+    }
+
+    .driver-ui .trip-top {
+        grid-template-columns: 1fr auto;
+    }
+
+    .driver-ui .trip-route {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .driver-ui .fare {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .driver-ui .stat {
+        padding: 13px;
+        gap: 9px;
+    }
+
+    .driver-ui .stat strong {
+        font-size: 24px;
+    }
+
+    .driver-ui .stat.green strong {
+        font-size: 19px;
+    }
+
+    .driver-ui .section-head h2 {
+        font-size: 17px;
+    }
+
+    .driver-ui .driver-check-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 940px) {
+    .driver-ui .topbar {
+        height: 80px;
+        margin-bottom: 58px;
+    }
+
+    .driver-ui .with-sidebar .navigation {
+        top: 80px;
+        left: 0;
+        right: 0;
+        height: 58px;
+        background: #ffffffd9;
+        border-bottom: 1px solid #fff;
+        gap: 12px;
+    }
+
+    .driver-ui .navigation a {
+        font-size: 12px;
+    }
+
+    .driver-ui .hero {
+        min-height: 215px;
+    }
+
+    .driver-ui .hero h1 {
+        font-size: 35px;
+    }
+
+    .driver-ui .hero p {
+        font-size: 13px;
+    }
+
+    .driver-ui .stats {
+        gap: 10px;
+    }
+
+    .driver-ui .stat {
+        padding: 12px 10px;
+        gap: 8px;
+        font-size: 10px;
+    }
+
+    .driver-ui .stat > .icon {
+        width: 33px;
+        height: 33px;
+        padding: 8px;
+    }
+
+    .driver-ui .stat strong {
+        font-size: 21px;
+    }
+
+    .driver-ui .stat.green strong {
+        font-size: 17px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+    .driver-ui .topbar {
+        height: 73px;
+        padding: 0 15px;
+        z-index: 1000;
+    }
+
+    .driver-ui .brand {
+        font-size: 23px;
+        gap: 5px;
+    }
+
+    .driver-ui .brand small {
+        font-size: 9px;
+    }
+
+    .driver-ui .brand em {
+        font-size: 11px;
+    }
+
+    .driver-ui .bus-logo {
+        width: 46px;
+        height: 43px;
+        background-size: 129px 43px;
+    }
+
+    .driver-ui .header-right {
+        gap: 8px;
+    }
+
+    .driver-ui .header-right .bell {
+        display: grid;
+        width: 32px;
+        height: 32px;
+    }
+
+    .driver-ui .bell .icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .driver-ui .header-right .account > span:last-child,
+    .driver-ui .header-right > form {
+        display: none;
+    }
+
+    .driver-ui .avatar {
+        width: 31px;
+        height: 31px;
+        font-size: 14px;
+    }
+
+    .driver-ui .shell.with-sidebar {
+        padding: 0 12px;
+    }
+
+    .driver-ui main {
+        padding-bottom: 100px;
+    }
+
+    .driver-ui .with-sidebar .navigation {
+        position: fixed;
+        inset: auto 0 0 0;
+        height: auto;
+        min-height: 68px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        gap: 0;
+        padding: 7px 5px max(9px, env(safe-area-inset-bottom));
+        background: #ffffffef;
+        border: 1px solid #fff;
+        border-radius: 19px 19px 0 0;
+        box-shadow: 0 -5px 22px #315f8012;
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        z-index: 1001;
+        overflow: visible;
+    }
+
+    .driver-ui .navigation a {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 20%;
+        min-width: 0;
+        min-height: 48px;
+        padding: 5px 2px;
+        font-size: 9px;
+        line-height: 1.3;
+        border-radius: 10px;
+    }
+
+    .driver-ui .navigation a span {
+        max-width: 100%;
+        white-space: normal;
+    }
+
+    .driver-ui .navigation a .icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .driver-ui .navigation .selected {
+        background: #eaf4ff;
+    }
+
+    .driver-ui .navigation .selected::after {
+        display: none;
+    }
+
+    .driver-ui .hero {
+        min-height: 195px;
+        margin: 14px 0 12px;
+        padding: 19px 16px;
+        border-radius: 18px;
+        background:
+            linear-gradient(
+                90deg,
+                #ffffffdd,
+                #ffffff85 50%,
+                #ffffff10
+            ),
+            url('/assets/auth-landscape-v1.png')
+            center 65% / cover;
+    }
+
+    .driver-ui .hero > div:first-child {
+        width: 61%;
+        max-width: 61%;
+    }
+
+    .driver-ui .hero h1 {
+        font-size: clamp(24px, 6.5vw, 32px);
+        letter-spacing: -1.1px;
+        margin: 9px 0 8px;
+        line-height: 1.08;
+    }
+
+    .driver-ui .hero p {
+        font-size: 11px;
+        line-height: 1.45;
+        max-width: 185px;
+        margin-bottom: 8px;
+    }
+
+    .driver-ui .hero small {
+        font-size: 9px;
+    }
+
+    .driver-ui .eyebrow {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .driver-ui .hero-art {
+        inset: 0 0 0 auto;
+        width: 50%;
+        height: 100%;
+        opacity: 1;
+    }
+
+    .driver-ui .hero-bus {
+        width: 100%;
+        height: 135px;
+        opacity: 1;
+        margin: 0;
+        background-position: center bottom;
+    }
+
+    .driver-ui .hero-art > span {
+        display: none;
+    }
+
+    .driver-ui .hero::after {
+        bottom: 17%;
+        right: -7%;
+        width: 58%;
+        height: 9%;
+    }
+
+    .driver-ui .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        margin-bottom: 13px;
+    }
+
+    .driver-ui .stat {
+        padding: 12px 11px;
+        min-height: 73px;
+        border-radius: 13px;
+        font-size: 10px;
+        gap: 9px;
+    }
+
+    .driver-ui .stat > .icon {
+        width: 34px;
+        height: 34px;
+        padding: 8px;
+    }
+
+    .driver-ui .stat strong {
+        font-size: 23px;
+        line-height: 1.25;
+        letter-spacing: -.5px;
+        white-space: normal;
+    }
+
+    .driver-ui .stat.green strong {
+        font-size: 18px;
+    }
+
+    .driver-ui .driver-dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .driver-ui .card {
+        padding: 15px;
+        border-radius: 17px;
+        margin: 0;
+    }
+
+    .driver-ui .section-head {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .driver-ui .section-head h2 {
+        font-size: 16px;
+        letter-spacing: -.4px;
+        gap: 7px;
+    }
+
+    .driver-ui h2 .icon {
+        width: 21px;
+        height: 21px;
+    }
+
+    .driver-ui .section-head > a {
+        font-size: 10px;
+        min-height: 32px;
+    }
+
+    .driver-ui .trip-card {
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .driver-ui .trip-top {
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+    }
+
+    .driver-ui .departure {
+        font-size: 24px;
+    }
+
+    .driver-ui .trip-top small {
+        font-size: 10px;
+    }
+
+    .driver-ui .fare {
+        grid-row: 1;
+        grid-column: 2;
+    }
+
+    .driver-ui .fare strong {
+        font-size: 20px;
+    }
+
+    .driver-ui .trip-route {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: none;
+        font-size: 11px;
+        gap: 9px;
+        margin: 0;
+    }
+
+    .driver-ui .route-connector {
+        width: 45px;
+        min-width: 30px;
+    }
+
+    .driver-ui .trip-bottom {
+        font-size: 10px;
+        gap: 5px;
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .driver-ui .trip-bottom .icon {
+        width: 15px;
+        height: 15px;
+    }
+
+    .driver-ui .badge {
+        font-size: 9px;
+        padding: 5px 8px;
+    }
+
+    .driver-ui .driver-capacity {
+        font-size: 10px;
+        margin: 7px 0 10px;
+    }
+
+    .driver-ui .button {
+        min-height: 44px;
+    }
+
+    .driver-ui .live-map {
+        height: 190px;
+        border-radius: 11px;
+    }
+
+    .driver-ui .map-status,
+    .driver-ui .location-list {
+        font-size: 10px;
+    }
+
+    .driver-ui .driver-gps {
+        padding: 10px;
+        gap: 9px;
+    }
+
+    .driver-ui .driver-gps p {
+        font-size: 10px;
+        min-width: 120px;
+    }
+
+    .driver-ui .driver-gps .button {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+
+    .driver-ui .driver-location-help {
+        font-size: 10px;
+    }
+
+    .driver-ui .driver-check-items {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .driver-ui .driver-check-items label {
+        font-size: 12px;
+    }
+
+    .driver-ui .notice.warning {
+        padding: 14px;
+    }
+
+    .driver-ui .advisory p {
+        font-size: 12px;
+    }
+
+    .driver-ui .driver-check-help {
+        font-size: 10px;
+    }
+
+    .driver-ui footer {
+        margin-bottom: 0;
+        padding-bottom: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .driver-ui .brand {
+        font-size: 20px;
+    }
+
+    .driver-ui .bus-logo {
+        width: 41px;
+    }
+
+    .driver-ui .shell.with-sidebar {
+        padding: 0 9px;
+    }
+
+    .driver-ui .card {
+        padding: 12px;
+    }
+
+    .driver-ui .hero {
+        padding: 17px 13px;
+    }
+
+    .driver-ui .hero h1 {
+        font-size: 24px;
+    }
+
+    .driver-ui .hero p {
+        font-size: 10px;
+    }
+
+    .driver-ui .stat {
+        gap: 7px;
+        padding: 11px 9px;
+    }
+
+    .driver-ui .stat strong {
+        font-size: 21px;
+    }
+
+    .driver-ui .stat.green strong {
+        font-size: 16px;
+    }
+
+    .driver-ui .section-head h2 {
+        font-size: 15px;
+    }
+
+    .driver-ui .header-right {
+        gap: 5px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .driver-ui * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+    .driver-ui .card,
+    .driver-ui .topbar,
+    .driver-ui .navigation {
+        background: #fcfeff;
+    }
+}
+/* Hero layers: background → orange ribbon → bus → text */
+
+.driver-ui .hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.driver-ui .hero::after {
+    z-index: 0;
+    pointer-events: none;
+}
+
+.driver-ui .hero-art {
+    z-index: 2;
+    opacity: 1;
+    pointer-events: none;
+}
+
+.driver-ui .hero-bus {
+    position: relative;
+    z-index: 1;
+    opacity: 1;
+    mix-blend-mode: normal;
+}
+
+.driver-ui .hero > div:first-child {
+    position: relative;
+    z-index: 3;
+}
+
+.driver-ui .hero-art > span {
+    z-index: 3;
+}

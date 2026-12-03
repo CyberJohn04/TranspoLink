@@ -1,0 +1,11 @@
+.hero .hero-art.smtc-3d-host{pointer-events:auto}
+.hero .hero-bus.smtc-3d-ready{background:none!important;filter:none!important;mix-blend-mode:normal!important}
+.smtc-3d-canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+.smtc-3d-canvas:active{cursor:grabbing}
+.smtc-3d-canvas:focus-visible{outline:2px solid #086cf2}
+.smtc-3d-controls{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;white-space:nowrap;padding:3px 6px;border-radius:18px;background:#ffffffd9;border:1px solid #fff;box-shadow:0 2px 8px #142c5012;backdrop-filter:blur(12px);font:11px/1.4 system-ui;color:#496580;z-index:1}
+.smtc-3d-controls button{background:transparent;border:0;color:#086cf2;border-radius:10px;min-width:32px;min-height:30px;font:inherit;cursor:pointer}
+.smtc-3d-controls button:first-child,.smtc-3d-controls button:nth-of-type(2){font-size:22px}
+.smtc-3d-controls button:focus-visible{outline:2px solid #086cf2}
+.smtc-3d-controls[hidden]{display:none}
+@media(max-width:760px){.smtc-3d-controls{font-size:10px;gap:3px;bottom:0;padding:1px 4px}.smtc-3d-controls button{min-height:28px}.hero .hero-art.smtc-3d-host{padding-bottom:24px!important}}

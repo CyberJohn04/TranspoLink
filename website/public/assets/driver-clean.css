@@ -1,0 +1,216 @@
+/* Shared Driver interface: presentation only; forms and GPS hooks remain. */
+html:root body.driver-ui.driver-clean-ui {
+    --lg-page: #f1f2f4; --lg-panel: #fff; --lg-tile: #fff;
+    --lg-border: #e2e6ee; --lg-divider: #e2e6ee; --lg-ink: #10213f;
+    --lg-muted: #596b83; --lg-link: #175ba7; --lg-radius: 12px;
+    --lg-tile-radius: 9px; --lg-blur: 0px;
+    --lg-shadow: 0 5px 18px #172b480b; --lg-small-shadow: none;
+    background: var(--lg-page); color: var(--lg-ink); padding: 0;
+}
+
+/* Route & Tracking, Advisories and Profile share the same page surfaces. */
+html:root body.driver-secondary-ui main > .card > .live-map { height: clamp(320px, 38vw, 510px); }
+html:root body.driver-secondary-ui .map-status { padding: 15px 0; font-size: 12px; color: var(--lg-muted); }
+html:root body.driver-secondary-ui .location-list > div {
+    padding: 15px; background: var(--lg-panel); border: 1px solid var(--lg-border); border-radius: 9px;
+}
+html:root body.driver-secondary-ui main > .card > h2 { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--lg-divider); font-size: 20px; }
+html:root body.driver-secondary-ui .advisory.notice.warning {
+    margin: 0 0 14px; padding: 22px 24px; border-left: 5px solid #e97418;
+    border-radius: 9px; background: #fff3e9; color: #714525;
+}
+html:root body.driver-secondary-ui .advisory h3 { color: var(--lg-ink); font-size: 20px; }
+html:root body.driver-secondary-ui .advisory p { font-size: 14px; line-height: 1.7; }
+html:root body.driver-secondary-ui .form-grid { gap: 0 22px; }
+html:root body.driver-secondary-ui .form-grid label { font-size: 13px; color: var(--lg-muted); }
+html:root body.driver-secondary-ui :is(input,select,textarea) {
+    background: var(--lg-panel); color: var(--lg-ink); border: 1px solid var(--lg-border);
+    border-radius: 8px; min-height: 45px; box-shadow: none;
+}
+html:root body.driver-secondary-ui input:focus { outline: 3px solid #1c63b220; border-color: #2366b4; }
+html:root body.driver-secondary-ui .form-grid > .button {
+    min-height: 45px; padding: 12px 23px; border-radius: 8px;
+    background: linear-gradient(110deg,#f7851c,#e86608); border-color: #df690b; color: #fff; box-shadow: none;
+}
+html:root[data-user-theme='dark'] body.driver-secondary-ui .advisory.notice.warning { background: #493522; border-color: #765033; color: #ffe1bb; }
+@media (max-width: 760px) {
+    html:root body.driver-secondary-ui .form-grid { grid-template-columns: 1fr; }
+    html:root body.driver-secondary-ui main > .card > .live-map { height: 350px; }
+}
+html:root body.driver-clean-ui > .topbar {
+    position: relative; width: 100%; max-width: none; height: 78px; min-height: 78px;
+    margin: 0; padding: 12px max(24px,calc((100vw - 1320px)/2));
+    border: 0; border-radius: 0; background: var(--lg-panel); box-shadow: none;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.driver-clean-ui .brand .admin-clean-brand {
+    display: block; font-style: normal; font-size: 37px; font-weight: 900;
+    line-height: 1; letter-spacing: -.06em; color: var(--lg-ink);
+}
+.driver-clean-ui .brand .admin-clean-brand small {
+    margin: 5px 0 0; padding: 0; font-size: 10px; font-weight: 400;
+    font-style: normal; text-align: left; letter-spacing: 0; color: var(--lg-muted);
+}
+html:root body.driver-clean-ui .shell.with-sidebar {
+    display: block; width: 100%; max-width: none; padding: 0; margin: 0;
+}
+html:root body.driver-clean-ui .shell > .navigation.nav-driver {
+    position: relative; inset: auto; display: flex; flex-direction: row; justify-content: center;
+    align-items: center; gap: 14px; width: 100%; max-width: none; min-height: 68px;
+    margin: 0 0 22px; padding: 7px 20px; border: 0; border-radius: 0;
+    background: #10213f; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html:root body.driver-clean-ui .navigation.nav-driver a {
+    display: flex; flex-direction: row; align-items: center; justify-content: center;
+    gap: 10px; min-width: 0; min-height: 50px; padding: 11px 22px;
+    color: #fff; font-size: 13px; font-weight: 600; border: 0; border-radius: 7px;
+    background: transparent; box-shadow: none;
+}
+html:root body.driver-clean-ui .navigation.nav-driver a.selected {
+    background: linear-gradient(110deg,#f7851c,#e86608); color: #fff; box-shadow: none;
+}
+html:root body.driver-clean-ui .navigation.nav-driver a.selected::after { display: none; }
+html:root body.driver-clean-ui .navigation.nav-driver a .icon { color: inherit; width: 21px; height: 21px; }
+html:root body.driver-clean-ui .shell > main { width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 22px 24px; }
+html:root body.driver-clean-ui .driver-hero {
+    min-height: 205px; margin: 0 0 16px; padding: 26px 30px;
+    border: 1px solid var(--lg-border); border-radius: 12px; box-shadow: var(--lg-shadow);
+    background: linear-gradient(90deg,#fff 0%,#fffffff5 44%,#ffffff70 70%,#ffffff15),url('/assets/auth-landscape-v1.png') center 65% / cover no-repeat;
+}
+html:root body.driver-clean-ui .driver-hero-copy { max-width: 65%; }
+html:root body.driver-clean-ui .driver-hero h1 { font-size: clamp(28px,3vw,40px); margin: 8px 0; line-height: 1.2; }
+.driver-clean-ui .driver-hero h1 br { display: none; }
+html:root body.driver-clean-ui .driver-hero p { font-size: 16px; }
+html:root body.driver-clean-ui .driver-hero .hero-art { width: 37%; background: none; padding: 0; right: 12px; }
+html:root body.driver-clean-ui .driver-hero .hero-art > span { display: none; }
+html:root body.driver-clean-ui .driver-hero .hero-bus {
+    width: 100%; height: 100%; margin: 0; transform: none; mix-blend-mode: normal; opacity: 1;
+    background: url('/assets/smtc-bus-v1.png') center bottom / contain no-repeat;
+}
+html:root body.driver-clean-ui .driver-stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; margin-bottom: 16px; }
+html:root body.driver-clean-ui .stat { min-width: 0; padding: 17px; border-radius: 12px; background: var(--lg-panel); }
+html:root body.driver-clean-ui .stat strong { font-size: 25px; color: var(--lg-ink); }
+html:root body.driver-clean-ui .driver-dashboard-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 16px; }
+html:root body.driver-clean-ui .driver-dashboard-grid > .card {
+    min-width: 0; margin: 0; padding: 18px; border: 1px solid var(--lg-border);
+    border-radius: 12px; background: var(--lg-panel); box-shadow: var(--lg-shadow);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html:root body.driver-clean-ui .section-head { margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--lg-divider); }
+html:root body.driver-clean-ui .section-head h2 { font-size: 18px; margin: 0; color: var(--lg-ink); }
+html:root body.driver-clean-ui .section-head h2 .icon { display: none; }
+html:root body.driver-clean-ui .section-head > a { font-size: 12px; color: #155caa; }
+html:root body.driver-clean-ui .driver-assigned > .trip-card {
+    display: grid; grid-template-columns: 1fr .9fr; gap: 14px 24px;
+    margin: 0; padding: 4px 0 0; background: transparent; border: 0; box-shadow: none;
+}
+html:root body.driver-clean-ui .driver-assigned .trip-top { display: contents; }
+html:root body.driver-clean-ui .driver-assigned .trip-top > div:first-child { grid-column: 1; grid-row: 1; }
+html:root body.driver-clean-ui .driver-assigned .departure { font-size: 30px; }
+html:root body.driver-clean-ui .driver-assigned .trip-route {
+    grid-column: 1; grid-row: 2 / span 2; align-items: flex-start; text-align: left;
+    gap: 16px; font-size: 13px; padding-left: 20px; position: relative;
+}
+.driver-clean-ui .driver-assigned .trip-route::before { content: ''; position: absolute; left: 3px; top: 8px; bottom: 9px; width: 1px; background: #9aa8bc; }
+.driver-clean-ui .driver-assigned .trip-route strong { position: relative; }
+.driver-clean-ui .driver-assigned .trip-route strong::before { content: ''; position: absolute; left: -21px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: #184c8b; }
+.driver-clean-ui .driver-assigned .trip-route strong:last-child::before { background: #ec7818; }
+html:root body.driver-clean-ui .driver-assigned .route-connector { display: none; }
+html:root body.driver-clean-ui .driver-assigned .fare { grid-column: 2; grid-row: 1; text-align: left; padding-left: 17px; border-left: 1px solid var(--lg-divider); }
+html:root body.driver-clean-ui .driver-assigned .fare strong { font-size: 21px; }
+html:root body.driver-clean-ui .driver-assigned .trip-bottom { grid-column: 2; grid-row: 2; display: grid; gap: 9px; margin: 0; padding: 0 0 0 17px; border: 0; border-left: 1px solid var(--lg-divider); font-size: 12px; }
+html:root body.driver-clean-ui .driver-capacity { grid-column: 2; grid-row: 3; margin: 0; padding-left: 17px; font-size: 12px; }
+html:root body.driver-clean-ui .driver-assigned .trip-card > form { grid-column: 1 / -1; margin-top: 7px; }
+html:root body.driver-clean-ui .driver-assigned .button.full {
+    min-height: 48px; margin: 0; background: linear-gradient(110deg,#f7851c,#e86608);
+    border: 1px solid #df690b; border-radius: 8px; color: #fff; box-shadow: none;
+}
+html:root body.driver-clean-ui .live-map { height: 235px; border: 1px solid var(--lg-border); border-radius: 9px; }
+html:root body.driver-clean-ui :is(.driver-gps,.driver-gps-idle) { margin-top: 12px; padding: 13px; border: 1px solid var(--lg-border); border-radius: 9px; background: #f1f5fa; color: var(--lg-ink); }
+html:root body.driver-clean-ui :is(.driver-location-help,.driver-check-help) { display: block; margin-top: 10px; font-size: 11px; line-height: 1.6; color: var(--lg-muted); }
+html:root body.driver-clean-ui .advisory.notice.warning { padding: 17px; background: #fff2e7; border: 1px solid #f6dcc8; border-radius: 9px; color: #724525; }
+html:root body.driver-clean-ui .driver-check-items { display: grid; grid-template-columns: 1fr; gap: 7px; }
+html:root body.driver-clean-ui .driver-check-items label { margin: 0; padding: 0; background: transparent; font-size: 12px; }
+html:root[data-user-theme='dark'] body.driver-clean-ui {
+    --lg-page: #101a2e; --lg-panel: #1c2a43; --lg-tile: #22314b;
+    --lg-border: #3a4b68; --lg-divider: #3a4b68; --lg-ink: #eef4ff; --lg-muted: #b8c8dd;
+    background: var(--lg-page);
+}
+html:root[data-user-theme='dark'] body.driver-clean-ui .driver-hero { background: var(--lg-panel); }
+html:root[data-user-theme='dark'] body.driver-clean-ui :is(.driver-gps,.driver-gps-idle) { background: #253650; }
+html:root[data-user-theme='dark'] body.driver-clean-ui .advisory.notice.warning { background: #493522; color: #ffe1bb; border-color: #765033; }
+@media (max-width: 900px) {
+    html:root body.driver-clean-ui .driver-dashboard-grid { grid-template-columns: 1fr; }
+    html:root body.driver-clean-ui .shell > .navigation.nav-driver { gap: 5px; }
+    html:root body.driver-clean-ui .navigation.nav-driver a { padding-inline: 12px; }
+}
+@media (max-width: 760px) {
+    html:root body.driver-clean-ui > .topbar { height: 72px; min-height: 72px; padding: 10px 16px; }
+    .driver-clean-ui .brand .admin-clean-brand { font-size: 28px; }
+    .driver-clean-ui .brand .admin-clean-brand small { font-size: 8px; }
+    html:root body.driver-clean-ui .shell > main { padding: 0 14px 24px; }
+    html:root body.driver-clean-ui .shell > .navigation.nav-driver { padding: 5px 3px; min-height: 62px; gap: 0; overflow: visible; }
+    html:root body.driver-clean-ui .navigation.nav-driver a { width: 20%; padding: 5px 2px; flex-direction: column; gap: 4px; font-size: 9px; }
+    html:root body.driver-clean-ui .driver-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    html:root body.driver-clean-ui .driver-hero { min-height: 175px; padding: 22px 18px; }
+    html:root body.driver-clean-ui .driver-hero h1 { font-size: 27px; }
+    html:root body.driver-clean-ui .driver-hero p { font-size: 12px; }
+    html:root body.driver-clean-ui .driver-dashboard-grid > .card { padding: 15px; }
+    html:root body.driver-clean-ui .driver-assigned > .trip-card { gap: 12px; }
+    html:root body.driver-clean-ui .driver-assigned .departure { font-size: 25px; }
+    html:root body.driver-clean-ui .driver-assigned .trip-route { font-size: 11px; }
+}
+
+/* My Trips shares the dashboard shell and retains the original trip forms. */
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) main > .hero {
+    min-height: 200px; margin: 0 0 18px; padding: 27px 30px;
+    border: 1px solid var(--lg-border); border-radius: 12px; box-shadow: var(--lg-shadow);
+    background: linear-gradient(90deg,#fff 0%,#fffffff5 44%,#ffffff70 70%,#ffffff15),url('/assets/auth-landscape-v1.png') center 65% / cover no-repeat;
+}
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .hero h1 { font-size: clamp(28px,3vw,40px); margin: 10px 0; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .hero p { font-size: 15px; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .hero-art { width: 37%; background: none; padding: 0; right: 12px; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .hero-art > span { display: none; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .hero-bus {
+    width: 100%; height: 100%; margin: 0; transform: none; mix-blend-mode: normal;
+    background: url('/assets/smtc-bus-v1.png') center bottom / contain no-repeat;
+}
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) main > .card {
+    padding: 20px; background: var(--lg-panel); border: 1px solid var(--lg-border);
+    border-radius: 12px; box-shadow: var(--lg-shadow); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-card {
+    padding: 22px; margin-bottom: 16px; border: 1px solid var(--lg-border);
+    border-radius: 10px; background: var(--lg-panel); box-shadow: none;
+}
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-card:last-child { margin-bottom: 0; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-top { display: grid; grid-template-columns: 160px minmax(0,1fr) 120px; gap: 25px; align-items: center; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .departure { font-size: 28px; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-route {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+    text-align: left; gap: 10px; padding: 0 22px; border-left: 1px solid var(--lg-divider);
+    font-size: 14px; min-width: 0;
+}
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-route .route-connector { display: none; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-route strong { position: relative; padding-left: 16px; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-route strong::before { content: ''; position: absolute; left: 0; top: 6px; width: 8px; height: 8px; background: #1e5ba5; border-radius: 50%; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-route strong:last-child::before { background: #ec7818; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .fare { text-align: right; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .fare strong { font-size: 24px; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 15px; border-top: 1px solid var(--lg-divider); font-size: 12px; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-card > p.muted { font-size: 12px; margin: 14px 0; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-card > form { display: flex; justify-content: flex-end; }
+html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-card > form .button.full {
+    width: 220px; min-height: 46px; margin: 0; border-radius: 8px;
+    background: linear-gradient(110deg,#f7851c,#e86608); border: 1px solid #df690b; color: #fff; box-shadow: none;
+}
+html:root[data-user-theme='dark'] body:is(.driver-trips-ui,.driver-secondary-ui) main > .hero { background: var(--lg-panel); }
+@media (max-width: 760px) {
+    html:root body:is(.driver-trips-ui,.driver-secondary-ui) main > .hero { padding: 22px 18px; min-height: 180px; }
+    html:root body:is(.driver-trips-ui,.driver-secondary-ui) main > .card { padding: 13px; }
+    html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-card { padding: 16px; }
+    html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-top { grid-template-columns: 1fr auto; gap: 17px; }
+    html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-route { grid-column: 1 / -1; grid-row: 2; padding: 13px 0; border-left: 0; border-top: 1px solid var(--lg-divider); font-size: 13px; }
+    html:root body:is(.driver-trips-ui,.driver-secondary-ui) .fare { grid-column: 2; grid-row: 1; }
+    html:root body:is(.driver-trips-ui,.driver-secondary-ui) .trip-card > form .button.full { width: 100%; }
+}

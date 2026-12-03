@@ -1,0 +1,187 @@
+/* TranspoLink login motion — appearance and layout preserved */
+
+html.login-motion {
+    --reveal-dist: 48px;
+    --reveal-dur: 800ms;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --stagger: 80ms;
+    --parallax-strength: 12;
+    --login-blur: 6px;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation: none;
+}
+
+::view-transition-old(root) {
+    animation: lm-page-out 250ms ease both;
+}
+
+::view-transition-new(root) {
+    animation: lm-page-in 350ms ease both;
+}
+
+@keyframes lm-page-out {
+    to { opacity: 0; filter: blur(4px); }
+}
+
+@keyframes lm-page-in {
+    from { opacity: 0; filter: blur(4px); }
+    to { opacity: 1; filter: blur(0); }
+}
+
+/* No default hidden states. */
+html.js.login-motion .lm-target {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+
+    transition:
+        opacity var(--reveal-dur) var(--ease-out),
+        translate var(--reveal-dur) var(--ease-out),
+        scale var(--reveal-dur) var(--ease-out),
+        clip-path var(--reveal-dur) var(--ease-out);
+
+    transition-delay: var(--lm-delay, 0ms);
+}
+
+html.js.login-motion .lm-target:not(.is-visible) {
+    opacity: 0;
+    translate: var(--lm-x, 0px) var(--lm-y, 48px);
+    scale: .98;
+    transition-duration: 180ms;
+    transition-delay: 0ms;
+}
+
+html.js.login-motion .lm-mask {
+    clip-path: inset(-12px -12px -12px -12px);
+}
+
+html.js.login-motion .lm-mask:not(.is-visible) {
+    clip-path: inset(0 0 100% 0);
+}
+
+html.js.login-motion .lm-image:not(.is-visible) {
+    scale: .94;
+}
+
+html.js.login-motion .lm-entering {
+    will-change: opacity, translate, scale, clip-path;
+}
+
+/* Never conceal focused fields or a submitting form. */
+html.js.login-motion .glass-card:focus-within .lm-target,
+html.js.login-motion .glass-card.lm-submitting .lm-target {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: 1 !important;
+    clip-path: none !important;
+    transition: none !important;
+}
+
+/* Existing focus colors/glow remain in auth-glass-v1.css. */
+html.login-motion .input-shell > svg {
+    transition: transform 200ms var(--ease-out);
+}
+
+html.login-motion .input-shell:focus-within > svg {
+    transform: translateX(2px);
+}
+
+/* Keep fields stationary while typing. */
+html.login-motion .submit-button {
+    transition: transform 220ms var(--ease-out);
+}
+
+html.login-motion .submit-button:active {
+    transform: scale(.97);
+}
+
+html.login-motion .submit-button > span:last-child {
+    transition: transform 220ms var(--ease-out);
+}
+
+@media (hover: hover) {
+    html.login-motion .submit-button:hover > span:last-child {
+        transform: translateX(4px);
+    }
+}
+
+/* Loading affects only the existing decorative arrow. */
+html.login-motion .lm-submitting .submit-button > span:last-child {
+    animation: lm-submit-pulse 800ms ease-in-out infinite;
+}
+
+@keyframes lm-submit-pulse {
+    0%, 100% { opacity: 1; transform: translateX(0); }
+    50% { opacity: .35; transform: translateX(4px); }
+}
+
+/* Subtle floating, independently paused by JS. */
+html.login-motion .route-pill.lm-floating {
+    animation: lm-float 5s ease-in-out infinite;
+}
+
+@keyframes lm-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+html.login-motion .route-pill.lm-paused {
+    animation-play-state: paused;
+}
+
+/* Scroll drift composes with the reveal's individual translate. */
+html.login-motion .journey-bus {
+    transform: translateY(var(--lm-drift, 0px));
+}
+
+@media (max-width: 760px) {
+    html.login-motion {
+        --reveal-dist: 24px;
+        --parallax-strength: 0;
+        --login-blur: 0px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js.login-motion .lm-target,
+    html.js.login-motion .lm-target:not(.is-visible) {
+        opacity: 1 !important;
+        translate: none !important;
+        scale: 1 !important;
+        clip-path: none !important;
+        transition: none !important;
+        will-change: auto !important;
+    }
+
+    html.login-motion .route-pill,
+    html.login-motion .submit-button > span:last-child {
+        animation: none !important;
+    }
+
+    html.login-motion .journey-bus {
+        transform: none;
+    }
+
+    ::view-transition-old(root) {
+        animation: lm-fade-out 150ms ease both;
+    }
+
+    ::view-transition-new(root) {
+        animation: lm-fade-in 150ms ease both;
+    }
+}
+
+@keyframes lm-fade-out {
+    to { opacity: 0; }
+}
+
+@keyframes lm-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
